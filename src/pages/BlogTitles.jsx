@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import toast from "react-hot-toast";
 import Markdown from "react-markdown";
 import axios from "axios";
+const backendURL = import.meta.env.VITE_BACKEND_URL;
 
 axios.defaults.baseURL = import.meta.env.VITE_BASE_URL;
 
@@ -32,9 +33,8 @@ const BlogTitles = () => {
     try {
       setLoading(true);
       const prompt = `Generate a blog title for the keyword ${input} in the category ${selectedCategory}`;
-      console.log(prompt);
 
-      const data = await fetch("http://localhost:8000/api/v1/ai/blog-title", {
+      const data = await fetch(`${backendURL}/api/v1/ai/blog-title`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -44,7 +44,6 @@ const BlogTitles = () => {
       });
 
       const blogTitle = await data.json();
-      console.log(blogTitle);
       if (blogTitle.data) {
         setContent(blogTitle.data);
       } else {

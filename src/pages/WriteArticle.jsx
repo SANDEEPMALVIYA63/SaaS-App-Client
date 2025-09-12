@@ -4,7 +4,7 @@ import axios from "axios";
 import { useAuth } from "@clerk/clerk-react";
 import toast from "react-hot-toast";
 import Markdown from "react-markdown";
-
+const backendURL = import.meta.env.VITE_BACKEND_URL;
 axios.defaults.baseURL = import.meta.env.VITE_BASE_URL;
 
 const WriteArticle = () => {
@@ -35,21 +35,16 @@ const WriteArticle = () => {
       //   }
       // );
 
-      const data = await fetch(
-        "http://localhost:8000/api/v1/ai/artical-Generater",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${await getToken()}`,
-          },
-          body: JSON.stringify({ prompt, length: selectedLength.length }),
-        }
-      );
+      const data = await fetch(`${backendURL}/api/v1/ai/artical-Generater`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${await getToken()}`,
+        },
+        body: JSON.stringify({ prompt, length: selectedLength.length }),
+      });
 
-      console.log(data);
       const artical = await data.json();
-      console.log(artical);
 
       if (artical.data) {
         setContent(artical.data);

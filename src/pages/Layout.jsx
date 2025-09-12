@@ -19,6 +19,9 @@ const Layout = () => {
           alt=""
           onClick={() => navigate("/")}
         />
+
+        {/* <Sidebar sidebar={sidebar} setSidebar={setSidebar} /> */}
+
         {sidebar ? (
           <X
             onClick={() => setSidebar(false)}
